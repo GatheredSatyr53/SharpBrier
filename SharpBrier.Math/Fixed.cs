@@ -1,0 +1,346 @@
+﻿using SharpBrier.Common;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+
+namespace SharpBrier.Math
+{
+    public readonly struct Fixed<TInner, TPrecision> : INumber<Fixed<TInner, TPrecision>>, ISignedNumber<Fixed<TInner, TPrecision>>, IMinMaxValue<Fixed<TInner, TPrecision>>
+        where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
+        where TPrecision : IIntGenericMarker
+    {
+        public readonly static Fixed<TInner, TPrecision> one = CreateChecked(1);
+        public readonly static Fixed<TInner, TPrecision> zero = CreateChecked(0);
+        public readonly static Fixed<TInner, TPrecision> negativeOne = CreateChecked(-1);
+        public readonly static Fixed<TInner, TPrecision> maxValue = CreateChecked(TInner.MaxValue);
+        public readonly static Fixed<TInner, TPrecision> minValue = CreateChecked(TInner.MinValue);
+        public readonly static TInner precision = TInner.CreateChecked(TPrecision.Value);
+        public readonly static TInner doublePrecision = TInner.CreateChecked(2 * TPrecision.Value);
+
+        private readonly TInner inner;
+
+        private Fixed(TInner inner)
+        {
+            this.inner = inner;
+        }
+
+        public static Fixed<TInner, TPrecision> One => one;
+
+        public static int Radix => 10;
+
+        public static Fixed<TInner, TPrecision> Zero => zero;
+
+        public static Fixed<TInner, TPrecision> AdditiveIdentity => zero;
+
+        public static Fixed<TInner, TPrecision> MultiplicativeIdentity => one;
+
+        public static Fixed<TInner, TPrecision> NegativeOne => negativeOne;
+
+        public static Fixed<TInner, TPrecision> MaxValue => maxValue;
+
+        public static Fixed<TInner, TPrecision> MinValue => minValue;
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Fixed<TInner, TPrecision> Abs(Fixed<TInner, TPrecision> value)
+        {
+            return new Fixed<TInner, TPrecision>(TInner.Abs(value.inner));
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Fixed<TInner, TPrecision> CreateChecked<TOther>(TOther value) where TOther : INumberBase<TOther>
+        {
+            return new Fixed<TInner, TPrecision>(TInner.CreateChecked(value * TOther.CreateChecked(TPrecision.Value)));
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool IsCanonical(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsCanonical(value.inner);
+        }
+
+        public static bool IsComplexNumber(Fixed<TInner, TPrecision> value)
+        {
+            return false;
+        }
+
+        public static bool IsEvenInteger(Fixed<TInner, TPrecision> value)
+        {
+            return value.inner % doublePrecision == TInner.Zero;
+        }
+
+        public static bool IsFinite(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsFinite(value.inner);
+        }
+
+        public static bool IsImaginaryNumber(Fixed<TInner, TPrecision> value)
+        {
+            return false;
+        }
+
+        public static bool IsInfinity(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsInfinity(value.inner);
+        }
+
+        public static bool IsInteger(Fixed<TInner, TPrecision> value)
+        {
+            return value.inner % precision == TInner.Zero;
+        }
+
+        public static bool IsNaN(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsNaN(value.inner);
+        }
+
+        public static bool IsNegative(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsNegative(value.inner));
+        }
+
+        public static bool IsNegativeInfinity(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsNegativeInfinity(value.inner);
+        }
+
+        public static bool IsNormal(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsNormal(value.inner);
+        }
+
+        public static bool IsOddInteger(Fixed<TInner, TPrecision> value)
+        {
+            return !IsEvenInteger(value);
+        }
+
+        public static bool IsPositive(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsPositive(value.inner);
+        }
+
+        public static bool IsPositiveInfinity(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsPositiveInfinity(value.inner);
+        }
+
+        public static bool IsRealNumber(Fixed<TInner, TPrecision> value)
+        {
+            return true;
+        }
+
+        public static bool IsSubnormal(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsSubnormal(value.inner);
+        }
+
+        public static bool IsZero(Fixed<TInner, TPrecision> value)
+        {
+            return TInner.IsZero(value.inner);
+        }
+
+        public static Fixed<TInner, TPrecision> MaxMagnitude(Fixed<TInner, TPrecision> x, Fixed<TInner, TPrecision> y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> MaxMagnitudeNumber(Fixed<TInner, TPrecision> x, Fixed<TInner, TPrecision> y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> MinMagnitude(Fixed<TInner, TPrecision> x, Fixed<TInner, TPrecision> y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> MinMagnitudeNumber(Fixed<TInner, TPrecision> x, Fixed<TInner, TPrecision> y)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> Parse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> Parse(string s, NumberStyles style, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> Parse(string s, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertFromChecked<TOther>(TOther value, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertFromSaturating<TOther>(TOther value, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertFromTruncating<TOther>(TOther value, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToChecked<TOther>(Fixed<TInner, TPrecision> value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToSaturating<TOther>(Fixed<TInner, TPrecision> value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryConvertToTruncating<TOther>(Fixed<TInner, TPrecision> value, [MaybeNullWhen(false)] out TOther result) where TOther : INumberBase<TOther>
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryParse(ReadOnlySpan<char> s, NumberStyles style, IFormatProvider? provider, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryParse([NotNullWhen(true)] string? s, NumberStyles style, IFormatProvider? provider, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Fixed<TInner, TPrecision> result)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int CompareTo(object? obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int CompareTo(Fixed<TInner, TPrecision> other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool Equals(Fixed<TInner, TPrecision> other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public string ToString(string? format, IFormatProvider? formatProvider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> operator +(Fixed<TInner, TPrecision> value)
+        {
+            return value;
+        }
+
+        public static Fixed<TInner, TPrecision> operator +(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return new Fixed<TInner, TPrecision>(left.inner + right.inner);
+        }
+
+        public static Fixed<TInner, TPrecision> operator -(Fixed<TInner, TPrecision> value)
+        {
+            return new Fixed<TInner, TPrecision>(-value.inner);
+        }
+
+        public static Fixed<TInner, TPrecision> operator -(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left + (-right);
+        }
+
+        public static Fixed<TInner, TPrecision> operator ++(Fixed<TInner, TPrecision> value)
+        {
+            TInner innerValue = value.inner;
+            innerValue++;
+            return new Fixed<TInner, TPrecision>(innerValue);
+        }
+
+        public static Fixed<TInner, TPrecision> operator --(Fixed<TInner, TPrecision> value)
+        {
+            TInner innerValue = value.inner;
+            innerValue--;
+            return new Fixed<TInner, TPrecision>(innerValue);
+        }
+
+        public static Fixed<TInner, TPrecision> operator *(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> operator /(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static Fixed<TInner, TPrecision> operator %(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return new Fixed<TInner, TPrecision>(left.inner * right.inner / precision);
+        }
+
+        public static bool operator ==(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner == right.inner;
+        }
+
+        public static bool operator !=(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner != right.inner;
+        }
+
+        public static bool operator <(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner < right.inner;
+        }
+
+        public static bool operator >(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner > right.inner;
+        }
+
+        public static bool operator <=(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner <= right.inner;
+        }
+
+        public static bool operator >=(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
+        {
+            return left.inner >= right.inner;
+        }
+
+        public override bool Equals(object obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override int GetHashCode()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
