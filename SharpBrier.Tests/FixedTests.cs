@@ -1,6 +1,6 @@
 using Tenths = SharpBrier.Math.Fixed<int, SharpBrier.Math.Precision.SDigit<SharpBrier.Common.Bit1>>;
 using LongTenths = SharpBrier.Math.Fixed<long, SharpBrier.Math.Precision.SDigit<SharpBrier.Common.Bit1>>;
-using ByteHundredths = SharpBrier.Math.Fixed<sbyte, SharpBrier.Math.Precision.SDigit<SharpBrier.Math.Precision.SDigit<SharpBrier.Common.Bit1>>>;
+using ByteHundredths = SharpBrier.Math.Fixed<sbyte, SharpBrier.Math.Precision.SDigit<SharpBrier.Common.Bit0<SharpBrier.Common.Bit1>>>;
 
 namespace SharpBrier.Tests
 {

@@ -2,8 +2,13 @@
 
 namespace SharpBrier.Math.Precision
 {
-    public abstract class SDigit<T> : IIntGenericMarker where T : IIntGenericMarker
+    public abstract class SDigit<T> : IGenericCVMarker<int> where T : IGenericCVMarker<int>
     {
-        public static int Value { get; } = 10 * T.Value;
+        private SDigit()
+        {
+
+        }
+
+        public static int Value { get; } = MathStatics.IntPow(10, T.Value);
     }
 }
