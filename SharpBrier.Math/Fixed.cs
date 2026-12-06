@@ -10,9 +10,7 @@ namespace SharpBrier.Math
         where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
         where TPrecision : IGenericCVMarker<int>
     {
-        private readonly static TInner scale = TInner.CreateChecked(TPrecision.Value <= 9 && TPrecision.Value >= 0 ? 
-                                                                    MathStatics.IntPow(10u, TPrecision.Value) : 
-                                                                    throw new ArgumentOutOfRangeException(nameof(TPrecision.Value)));
+        private static readonly TInner scale = CreateScale(TPrecision.Value);
 
         private readonly static Fixed<TInner, TPrecision> one = new(scale);
         private readonly static Fixed<TInner, TPrecision> zero = new(TInner.Zero);
@@ -42,6 +40,32 @@ namespace SharpBrier.Math
         public static Fixed<TInner, TPrecision> MaxValue => maxValue;
 
         public static Fixed<TInner, TPrecision> MinValue => minValue;
+
+        private static TInner CreateScale(int digits)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(digits);
+
+            TInner result = TInner.One;
+            if (digits == 0)
+                return result;
+
+            TInner ten = TInner.CreateChecked(10);
+            TInner limit = TInner.MaxValue / ten;
+
+            for (int i = 0; i < digits; i++)
+            {
+                if (result > limit)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(digits), digits,
+                        $"Масштаб 10^{digits} не помещается в {typeof(TInner).Name}.");
+                }
+
+                result *= ten;
+            }
+
+            return result;
+        }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Fixed<TInner, TPrecision> Abs(Fixed<TInner, TPrecision> value)
