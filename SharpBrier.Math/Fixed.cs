@@ -10,14 +10,13 @@ namespace SharpBrier.Math
         where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
         where TPrecision : IIntGenericMarker
     {
-        public readonly static TInner scale = TInner.CreateChecked(TPrecision.Value);
-        public readonly static TInner doubleScale = TInner.CreateChecked(2 * TPrecision.Value);
+        private readonly static TInner scale = TInner.CreateChecked(TPrecision.Value);
 
-        public readonly static Fixed<TInner, TPrecision> one = new(scale);
-        public readonly static Fixed<TInner, TPrecision> zero = new(TInner.Zero);
-        public readonly static Fixed<TInner, TPrecision> negativeOne = new(-scale);
-        public readonly static Fixed<TInner, TPrecision> maxValue = new(TInner.MaxValue);
-        public readonly static Fixed<TInner, TPrecision> minValue = new(TInner.MinValue);
+        private readonly static Fixed<TInner, TPrecision> one = new(scale);
+        private readonly static Fixed<TInner, TPrecision> zero = new(TInner.Zero);
+        private readonly static Fixed<TInner, TPrecision> negativeOne = new(-scale);
+        private readonly static Fixed<TInner, TPrecision> maxValue = new(TInner.MaxValue);
+        private readonly static Fixed<TInner, TPrecision> minValue = new(TInner.MinValue);
 
         private readonly TInner inner;
 
@@ -51,7 +50,7 @@ namespace SharpBrier.Math
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Fixed<TInner, TPrecision> CreateChecked<TOther>(TOther value) where TOther : INumberBase<TOther>
         {
-            return new Fixed<TInner, TPrecision>(TInner.CreateChecked(value * TOther.CreateChecked(TPrecision.Value)));
+            return new Fixed<TInner, TPrecision>(TInner.CreateChecked(checked(value * TOther.CreateChecked(TPrecision.Value))));
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -67,7 +66,7 @@ namespace SharpBrier.Math
 
         public static bool IsEvenInteger(Fixed<TInner, TPrecision> value)
         {
-            return value.inner % doubleScale == TInner.Zero;
+            return IsInteger(value) && TInner.IsEvenInteger(value.inner / scale);
         }
 
         public static bool IsFinite(Fixed<TInner, TPrecision> value)
