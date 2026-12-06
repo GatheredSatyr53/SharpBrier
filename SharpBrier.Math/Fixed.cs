@@ -8,9 +8,11 @@ namespace SharpBrier.Math
 {
     public readonly struct Fixed<TInner, TPrecision> : INumber<Fixed<TInner, TPrecision>>, ISignedNumber<Fixed<TInner, TPrecision>>, IMinMaxValue<Fixed<TInner, TPrecision>>
         where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
-        where TPrecision : IGenericCVMarker<uint>
+        where TPrecision : IGenericCVMarker<int>
     {
-        private readonly static TInner scale = TInner.CreateChecked(TPrecision.Value);
+        private readonly static TInner scale = TInner.CreateChecked(TPrecision.Value <= 9 && TPrecision.Value >= 0 ? 
+                                                                    MathStatics.IntPow(10u, TPrecision.Value) : 
+                                                                    throw new ArgumentOutOfRangeException(nameof(TPrecision.Value)));
 
         private readonly static Fixed<TInner, TPrecision> one = new(scale);
         private readonly static Fixed<TInner, TPrecision> zero = new(TInner.Zero);

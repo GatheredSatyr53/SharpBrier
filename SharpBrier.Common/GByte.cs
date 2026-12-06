@@ -1,6 +1,6 @@
 ﻿namespace SharpBrier.Common
 {
-    public abstract class GByte<B0, B1, B2, B3, B4, B5, B6, B7> : IGenericCVMarker<byte>, IGenericCVMarker<int>
+    public abstract class GByte<B7, B6, B5, B4, B3, B2, B1, B0> : IGenericCVMarker<byte>, IGenericCVMarker<int>
         where B0 : IGenericCVMarker<bool>
         where B1 : IGenericCVMarker<bool>
         where B2 : IGenericCVMarker<bool>

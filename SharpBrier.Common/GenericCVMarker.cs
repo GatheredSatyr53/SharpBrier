@@ -22,7 +22,7 @@
 
         }
 
-        public static int Value { get; } = 2 * T.Value;
+        public static int Value { get; } = checked(2 * T.Value);
     }
 
     public abstract class BitT : IGenericCVMarker<bool>
@@ -42,7 +42,7 @@
 
         }
 
-        public static int Value { get; } = 2 * T.Value + 1;
+        public static int Value { get; } = checked(2 * T.Value + 1);
     }
 
     public abstract class BitS : IGenericCVMarker<int>
