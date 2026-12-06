@@ -26,7 +26,7 @@
 
         }
 
-        public static int Value => 2 * T.Value;
+        public static int Value { get; } = 2 * T.Value;
     }
 
     public abstract class Bit1 : IIntGenericMarker
@@ -46,6 +46,6 @@
 
         }
 
-        public static int Value => 2 * T.Value + 1;
+        public static int Value { get; } = 2 * T.Value + 1;
     }
 }

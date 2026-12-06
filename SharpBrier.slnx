@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="SharpBrier.SampleProject/SharpBrier.SampleProject.csproj" />
+  <Project Path="SharpBrier.Common/SharpBrier.Common.csproj" Id="b8f30e25-7a26-484e-a1cb-3270e6c5fc8e" />
+  <Project Path="SharpBrier.Math/SharpBrier.Math.csproj" Id="a6256bca-2e03-4d2f-87ff-e72b692e779c" />
   <Project Path="SharpBrier.Tests/SharpBrier.Tests.csproj" />
   <Project Path="SharpBrier/SharpBrier.csproj" />
 </Solution>

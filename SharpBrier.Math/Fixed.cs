@@ -96,7 +96,7 @@ namespace SharpBrier.Math
 
         public static bool IsNegative(Fixed<TInner, TPrecision> value)
         {
-            return TInner.IsNegative(value.inner));
+            return TInner.IsNegative(value.inner);
         }
 
         public static bool IsNegativeInfinity(Fixed<TInner, TPrecision> value)
