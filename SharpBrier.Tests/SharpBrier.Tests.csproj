@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SharpBrier\SharpBrier.csproj" />
+    <ProjectReference Include="..\SharpBrier.Math\SharpBrier.Math.csproj" />
   </ItemGroup>
 
   <ItemGroup>

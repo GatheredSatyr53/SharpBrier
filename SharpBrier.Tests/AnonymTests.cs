@@ -4,7 +4,7 @@ namespace SharpBrier.Tests
     {
         private static Shape BuildCircle(string name = "circle") =>
             Anonym<Shape>.Build([name], b => b
-                .HasReturn<double>(nameof(Shape.Area), [typeof(double)], (_, a) => Math.PI * (double)a[0])
+                .HasReturn<double>(nameof(Shape.Area), [typeof(double)], (_, a) => System.Math.PI * (double)a[0])
                 .HasReturn<int>("get_Count", [], (_, _) => 42)
                 .NoReturn("Hidden", [typeof(int), typeof(string)], (_, _) => { }));
 
@@ -21,7 +21,7 @@ namespace SharpBrier.Tests
         {
             Shape shape = BuildCircle();
 
-            Assert.Equal(2 * Math.PI, shape.Area(2), precision: 9);
+            Assert.Equal(2 * System.Math.PI, shape.Area(2), precision: 9);
         }
 
         [Fact]
@@ -29,7 +29,7 @@ namespace SharpBrier.Tests
         {
             Shape shape = BuildCircle();
 
-            Assert.Equal($"circle: {Math.PI}", shape.Describe());
+            Assert.Equal($"circle: {System.Math.PI}", shape.Describe());
         }
 
         [Fact]
@@ -67,7 +67,7 @@ namespace SharpBrier.Tests
             Shape square = Anonym<Shape>.Build(["square"], b => b
                 .HasReturn<double>(nameof(Shape.Area), [typeof(double)], (_, a) => 4 * (double)a[0]));
 
-            Assert.Equal(Math.PI, circle.Area(1));
+            Assert.Equal(System.Math.PI, circle.Area(1));
             Assert.Equal(4, square.Area(1));
         }
 
