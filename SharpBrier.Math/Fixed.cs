@@ -10,11 +10,11 @@ namespace SharpBrier.Math
         where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
         where TPrecision : IIntGenericMarker
     {
-        public readonly static Fixed<TInner, TPrecision> one = CreateChecked(1);
-        public readonly static Fixed<TInner, TPrecision> zero = CreateChecked(0);
-        public readonly static Fixed<TInner, TPrecision> negativeOne = CreateChecked(-1);
-        public readonly static Fixed<TInner, TPrecision> maxValue = CreateChecked(TInner.MaxValue);
-        public readonly static Fixed<TInner, TPrecision> minValue = CreateChecked(TInner.MinValue);
+        public readonly static Fixed<TInner, TPrecision> one = new(TInner.One);
+        public readonly static Fixed<TInner, TPrecision> zero = new(TInner.Zero);
+        public readonly static Fixed<TInner, TPrecision> negativeOne = new(TInner.NegativeOne);
+        public readonly static Fixed<TInner, TPrecision> maxValue = new(TInner.MaxValue);
+        public readonly static Fixed<TInner, TPrecision> minValue = new(TInner.MinValue);
         public readonly static TInner precision = TInner.CreateChecked(TPrecision.Value);
         public readonly static TInner doublePrecision = TInner.CreateChecked(2 * TPrecision.Value);
 
@@ -111,7 +111,7 @@ namespace SharpBrier.Math
 
         public static bool IsOddInteger(Fixed<TInner, TPrecision> value)
         {
-            return !IsEvenInteger(value);
+            return IsInteger(value) && !IsEvenInteger(value);
         }
 
         public static bool IsPositive(Fixed<TInner, TPrecision> value)
@@ -276,31 +276,27 @@ namespace SharpBrier.Math
 
         public static Fixed<TInner, TPrecision> operator ++(Fixed<TInner, TPrecision> value)
         {
-            TInner innerValue = value.inner;
-            innerValue++;
-            return new Fixed<TInner, TPrecision>(innerValue);
+            return value + one;
         }
 
         public static Fixed<TInner, TPrecision> operator --(Fixed<TInner, TPrecision> value)
         {
-            TInner innerValue = value.inner;
-            innerValue--;
-            return new Fixed<TInner, TPrecision>(innerValue);
+            return value - one;
         }
 
         public static Fixed<TInner, TPrecision> operator *(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
         {
-            throw new NotImplementedException();
+            return new Fixed<TInner, TPrecision>(left.inner * right.inner / precision);
         }
 
         public static Fixed<TInner, TPrecision> operator /(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
         {
-            throw new NotImplementedException();
+            return new Fixed<TInner, TPrecision>(left.inner / right.inner);
         }
 
         public static Fixed<TInner, TPrecision> operator %(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
         {
-            return new Fixed<TInner, TPrecision>(left.inner * right.inner / precision);
+            return new Fixed<TInner, TPrecision>(left.inner % right.inner);
         }
 
         public static bool operator ==(Fixed<TInner, TPrecision> left, Fixed<TInner, TPrecision> right)
