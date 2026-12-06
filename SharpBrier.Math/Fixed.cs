@@ -50,7 +50,14 @@ namespace SharpBrier.Math
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Fixed<TInner, TPrecision> CreateChecked<TOther>(TOther value) where TOther : INumberBase<TOther>
         {
-            return new Fixed<TInner, TPrecision>(TInner.CreateChecked(BigInteger.CreateChecked(value) * BigInteger.CreateChecked(scale)));
+            if (TOther.IsInteger(value))
+            {
+                BigInteger scaled = BigInteger.CreateChecked(value) * BigInteger.CreateChecked(scale);
+                return new(TInner.CreateChecked(scaled));
+            }
+
+            TOther scaledFraction = checked(value * TOther.CreateChecked(scale));
+            return new(TInner.CreateChecked(scaledFraction));
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
