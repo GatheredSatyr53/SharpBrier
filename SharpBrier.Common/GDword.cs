@@ -8,6 +8,6 @@
         {
         }
 
-        public static int Value { get; } = WL.Value << 16 + WH.Value;
+        public static int Value { get; } = (WH.Value << 16) | (ushort)WL.Value;
     }
 }

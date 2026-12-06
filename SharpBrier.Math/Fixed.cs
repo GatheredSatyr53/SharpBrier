@@ -8,7 +8,7 @@ namespace SharpBrier.Math
 {
     public readonly struct Fixed<TInner, TPrecision> : INumber<Fixed<TInner, TPrecision>>, ISignedNumber<Fixed<TInner, TPrecision>>, IMinMaxValue<Fixed<TInner, TPrecision>>
         where TInner : IBinaryInteger<TInner>, ISignedNumber<TInner>, IMinMaxValue<TInner>
-        where TPrecision : IGenericCVMarker<int>
+        where TPrecision : IGenericCVMarker<uint>
     {
         private readonly static TInner scale = TInner.CreateChecked(TPrecision.Value);
 

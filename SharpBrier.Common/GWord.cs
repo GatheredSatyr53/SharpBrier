@@ -4,7 +4,7 @@
         where BL : IGenericCVMarker<byte>
         where BH : IGenericCVMarker<byte>
     {
-        private static readonly int value = BH.Value << 8 + BL.Value;
+        private static readonly int value = (BH.Value << 8) | BL.Value;
 
         private GWord()
         {
